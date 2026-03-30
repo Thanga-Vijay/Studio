@@ -1,0 +1,34 @@
+# OS / editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment and local secrets
+.env
+.env.*
+*.local
+
+# Logs
+*.log
+
+# Frontend build artifacts
+Application/frontend/node_modules/
+Application/frontend/dist/
+
+# Backend build artifacts
+Application/backend/target/
+
+# Terraform local state and overrides
+Terraform/.terraform/
+Terraform/*.tfstate
+Terraform/*.tfstate.*
+Terraform/*.tfvars
+Terraform/*.tfvars.json
+Terraform/override.tf
+Terraform/override.tf.json
+Terraform/*_override.tf
+Terraform/*_override.tf.json
+Terraform/crash.log
+Terraform/crash.*.log
