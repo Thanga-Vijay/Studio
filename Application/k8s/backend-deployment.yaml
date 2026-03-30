@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: library-backend
+  labels:
+    app: library-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: library-backend
+  template:
+    metadata:
+      labels:
+        app: library-backend
+    spec:
+      containers:
+        - name: library-backend
+          image: 123456789012.dkr.ecr.us-east-1.amazonaws.com/library-backend:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_HOST
+              value: library-db
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_NAME
+              value: librarydb
+            - name: DB_USER
+              value: library_user
+            - name: DB_PASSWORD
+              value: library_pass
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 45
+            periodSeconds: 20
